@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="max-width: 650px; margin-top: 40px;">
+    <div class="card shadow border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h3 class="fw-bold mb-4 text-center">Add Interview Score</h3>
+
+            <form method="POST">
+
+                <label class="form-label">Communication: 
+                    <span id="comm_val" class="fw-bold">5</span>
+                </label>
+                <input type="range" min="1" max="10" value="5" class="form-range"
+                       name="communication" id="comm">
+
+                <label class="form-label mt-3">Technical: 
+                    <span id="tech_val" class="fw-bold">5</span>
+                </label>
+                <input type="range" min="1" max="10" value="5" class="form-range"
+                       name="technical" id="tech">
+
+                <label class="form-label mt-3">Confidence: 
+                    <span id="conf_val" class="fw-bold">5</span>
+                </label>
+                <input type="range" min="1" max="10" value="5" class="form-range"
+                       name="confidence" id="conf">
+
+                <button type="submit" class="btn btn-success w-100 btn-lg mt-4">
+                    Save Score
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById("comm").oninput = function() {
+    document.getElementById("comm_val").innerText = this.value;
+};
+document.getElementById("tech").oninput = function() {
+    document.getElementById("tech_val").innerText = this.value;
+};
+document.getElementById("conf").oninput = function() {
+    document.getElementById("conf_val").innerText = this.value;
+};
+</script>
+
+{% endblock %}

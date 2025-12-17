@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="mb-4">Edit Interview</h2>
+
+    <form method="POST">
+      <div class="form-group mb-3">
+        <label>Date:</label>
+        <input type="date" name="date" value="{{ interview.date }}" class="form-control" required>
+      </div>
+
+      <div class="form-group mb-3">
+        <label>Remarks:</label>
+        <textarea name="remarks" class="form-control" required>{{ interview.remarks }}</textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+
+      <a href="{{ url_for('dashboard', user_id=interview.user_id) }}" class="btn btn-secondary">
+        Cancel
+      </a>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

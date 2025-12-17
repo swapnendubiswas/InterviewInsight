@@ -1,0 +1,6 @@
+flask
+flask_sqlalchemy
+reportlab
+matplotlib
+email-validator
+gunicorn
